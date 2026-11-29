@@ -1,0 +1,144 @@
+/* Template Name: LotusLabs Docs (Trimmed Bootstrap for FauxRPC) */
+
+// Custom Font Variables
+$font-family-secondary:  {{ .Site.Params.secondary_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu'" }};
+$font-family-sans-serif: {{ .Site.Params.sans_serif_font | default "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Ubuntu'" }};
+$font-family-monospace:  {{ .Site.Params.mono_font | default "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" }};
+
+$enable-dark-mode: false;
+$grid-row-columns: 0;
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px
+);
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px
+);
+
+// Bootstrap configuration
+@import "bootstrap/functions";
+@import "bootstrap/variables";
+@import "variables";
+@import "bootstrap/maps";
+@import "bootstrap/mixins";
+@import "bootstrap/utilities";
+
+// Keep only Bootstrap utilities used on landing and 404 pages
+$utilities: map-remove(
+  $utilities,
+  "align",
+  "float",
+  "object-fit",
+  "opacity",
+  "overflow",
+  "overflow-x",
+  "overflow-y",
+  "shadow",
+  "focus-ring",
+  "position",
+  "top",
+  "bottom",
+  "start",
+  "end",
+  "translate-middle",
+  "border",
+  "border-top",
+  "border-end",
+  "border-bottom",
+  "border-start",
+  "border-color",
+  "subtle-border-color",
+  "border-width",
+  "border-opacity",
+  "width",
+  "max-width",
+  "viewport-width",
+  "min-viewport-width",
+  "height",
+  "max-height",
+  "viewport-height",
+  "min-viewport-height",
+  "align-content",
+  "align-self",
+  "margin",
+  "margin-y",
+  "margin-start",
+  "negative-margin",
+  "negative-margin-x",
+  "negative-margin-y",
+  "negative-margin-top",
+  "negative-margin-end",
+  "negative-margin-bottom",
+  "negative-margin-start",
+  "padding",
+  "padding-top",
+  "padding-end",
+  "padding-start",
+  "row-gap",
+  "column-gap",
+  "font-family",
+  "font-size",
+  "font-style",
+  "font-weight",
+  "line-height",
+  "text-decoration",
+  "text-transform",
+  "white-space",
+  "word-wrap",
+  "color",
+  "text-opacity",
+  "text-color",
+  "link-opacity",
+  "link-offset",
+  "link-underline",
+  "link-underline-opacity",
+  "background-color",
+  "bg-opacity",
+  "subtle-background-color",
+  "gradient",
+  "user-select",
+  "pointer-events",
+  "rounded",
+  "rounded-top",
+  "rounded-end",
+  "rounded-bottom",
+  "rounded-start",
+  "visibility",
+  "z-index"
+);
+
+@each $key in ("flex", "flex-grow", "flex-shrink", "flex-wrap", "justify-content", "align-items", "margin-x", "margin-top", "margin-end", "margin-bottom", "padding-x", "padding-y", "padding-bottom", "gap", "text-align") {
+  @if map-has-key($utilities, $key) {
+    $utilities: map-merge(
+      $utilities,
+      ($key: map-merge(map-get($utilities, $key), (responsive: false)))
+    );
+  }
+}
+
+// Bootstrap layout & components used on landing page
+@import "bootstrap/root";
+@import "bootstrap/reboot";
+@import "bootstrap/type";
+@import "bootstrap/images";
+@import "bootstrap/containers";
+@import "bootstrap/grid";
+@import "bootstrap/utilities/api";
+
+// Plugins
+@import "custom/plugins/icons/google-material";
+
+// Structure
+@import "custom/structure/general";
+@import "custom/structure/topbar";
+@import "custom/structure/footer";
+
+// Pages
+@import "custom/pages/helper";
+{{ if ($.Scratch.Get "image_compare_enabled") }}@import "custom/pages/image-compare-viewer";{{ end }}

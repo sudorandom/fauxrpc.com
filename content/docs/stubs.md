@@ -4,8 +4,7 @@ weight: 51
 slug: stubs
 aliases:
 - /docs/server/stubs/
-- /docs/stubs/
-description: "Define precise responses for Protobuf RPCs and OpenAPI operations using FauxRPC stubs."
+description: "Define deterministic YAML and JSON stubs for Protobuf RPCs and OpenAPI operations using CEL expressions, priorities, errors, and streaming responses."
 icon: "design_services"
 ---
 

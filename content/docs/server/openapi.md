@@ -2,7 +2,7 @@
 title: 'OpenAPI Support'
 weight: 35
 slug: openapi
-description: "Serve and stub OpenAPI operations with generated, schema-aware HTTP responses."
+description: "Serve mock HTTP APIs from OpenAPI 3 specs with request validation, generated JSON responses and headers, conditional stubs, and interactive API docs."
 icon: "api"
 ---
 

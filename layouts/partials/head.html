@@ -1,13 +1,56 @@
 {{/* original source: https://github.com/colinwilson/lotusdocs/blob/v0.2.0/layouts/partials/head.html */}}
 <head>
     <meta charset="utf-8" />
-    <title>{{- .Site.Title }}</title>
+    {{- $title := .Site.Title }}
+    {{- if .IsHome }}
+        {{- $title = .Title | default .Site.Title }}
+    {{- else if .Title }}
+        {{- $title = printf "%s | %s" .Title .Site.Title }}
+    {{- end }}
+    {{- $desc := .Description | default "FauxRPC turns Protobuf files, descriptor sets, and OpenAPI specs into working mock servers and proxies for gRPC, gRPC-Web, Connect, and REST." }}
+    {{- $ogImage := "logo.jpg" | absURL }}
+    <title>{{- $title }}</title>
     {{- if not hugo.IsProduction }}
     <meta name="robots" content="noindex">
     {{- end }}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="FauxRPC generates fake implementations of gRPC, gRPC-Web, Connect, and REST services from Protobuf and OpenAPI." />
+    <meta name="description" content="{{ $desc }}" />
     <meta name="keywords" content="FauxRPC, OpenAPI, gRPC, gRPC-Web, Connect, ConnectRPC, REST, Protobuf" />
+    {{- if ne .Kind "404" }}
+    <link rel="canonical" href="{{ .Permalink }}" />
+    {{- end }}
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ $title }}" />
+    <meta property="og:description" content="{{ $desc }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ .Permalink }}" />
+    <meta property="og:site_name" content="{{ .Site.Title }}" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="{{ $ogImage }}" />
+    <meta property="og:image:alt" content="FauxRPC - Mock gRPC, Connect, and REST APIs" />
+    <!-- X (Twitter) Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ $title }}" />
+    <meta name="twitter:description" content="{{ $desc }}" />
+    <meta name="twitter:image" content="{{ $ogImage }}" />
+    {{- if .IsHome }}
+    <!-- Organization Schema -->
+    {{- $org := dict
+        "@context" "https://schema.org"
+        "@type" "Organization"
+        "name" .Site.Title
+        "url" .Site.BaseURL
+        "logo" (dict
+            "@type" "ImageObject"
+            "url" ("logo-square.jpg" | absURL)
+            "width" 1248
+            "height" 1248
+        )
+        "description" $desc
+        "sameAs" (slice (printf "https://github.com/%s" .Site.Params.social.github))
+    }}
+    <script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
+    {{- end }}
     <!-- favicon -->
     {{ block "head/favicon" . }}{{ partialCached "head/favicon.html" . }}{{ end }}
     <!-- Google Fonts -->
@@ -15,7 +58,7 @@
     <!-- Custom CSS -->
     {{- $options := dict "enableSourceMap" true }}
     {{- if hugo.IsProduction}}
-        {{- $options := dict "enableSourceMap" false "outputStyle" "compressed" }}
+        {{- $options = dict "enableSourceMap" false "outputStyle" "compressed" }}
     {{- end }}
     {{- $style := resources.Get "/scss/style.scss" }}
     {{- $style = $style | resources.ExecuteAsTemplate "/scss/style.scss" . | css.Sass $options }}

@@ -2,7 +2,7 @@
 title: 'Run Server'
 weight: 40
 slug: fauxrpc-run
-description: "A comprehensive guide to `fauxrpc run` and its flags for starting fake OpenAPI and Protobuf services."
+description: "Complete reference for fauxrpc run flags, covering OpenAPI and Protobuf schemas, stubs, proxying, recording, TLS, HTTP/3, and the web dashboard."
 icon: "play_circle"
 ---
 
@@ -49,7 +49,7 @@ Here is a comprehensive list of all the flags available for the `fauxrpc run` co
 | Flag | Default | Description |
 | :--- | :--- | :--- |
 | **Schema & Data** |
-| `--schema=...` | `(none)` | **(Required)** 📜 Specifies an OpenAPI or Protobuf schema source. It can be a local path, directory, or URL and may be repeated. See [Inputs](/docs/server/inputs/). |
+| `--schema=...` | `(none)` | **(Required)** 📜 Specifies an OpenAPI or Protobuf schema source. It can be a local path, directory, or URL and may be repeated. See [Inputs](/docs/inputs/). |
 | `--stubs=...` | `(none)` | A YAML/JSON file or directory containing predefined Protobuf or OpenAPI responses. |
 | `--only-stubs` | `false` | Disables generated fallback data. Unstubbed OpenAPI operations return HTTP `501`; unstubbed Protobuf RPCs return an empty message. |
 | `--empty` | `false` | Allows the server to start without any services loaded from a schema. Useful for starting a base server that might be configured dynamically. |

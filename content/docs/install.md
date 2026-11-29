@@ -2,7 +2,7 @@
 title: 'Install'
 weight: 20
 slug: install
-description: "Instructions for installing FauxRPC using pre-built binaries, Docker, or from source."
+description: "Install FauxRPC on macOS, Linux, or Windows using pre-built GitHub release binaries, the official Docker image, go install, or go run."
 icon: "download"
 ---
 
@@ -27,3 +27,11 @@ This is also not recommended long-term, but it is sufficient for playing around 
 ```shell
 go run github.com/sudorandom/fauxrpc/cmd/fauxrpc@latest
 ```
+
+## Verify the installation
+Check that the CLI is on your `PATH` and inspect the installed release version:
+```shell
+fauxrpc --version
+```
+
+From there, follow the [Introduction](/docs/intro/) to start a mock server from a schema, or browse the [Client](/docs/client/) tools to send test requests to an existing service.

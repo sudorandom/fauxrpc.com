@@ -39,7 +39,7 @@ Here is a comprehensive list of all the flags available for the `fauxrpc curl` c
 | **Target & Schema** |
 | `[<method>]` | `(none)` | The target service or method name to call (e.g., `my.service.v1.UserService/GetUser`). If omitted, `fauxrpc curl` will attempt to call all methods in the schema. |
 | `--schema=...` | `(none)` | 📜 Specifies the source for the RPC schema. It can be a local file path, a directory, or a URL. If not provided, the command will rely on server reflection. |
-| `--stubs=...` | `(none)` | A comma-separated list of YAML or JSON files containing [stubs](/docs/stubs). When provided, `fauxrpc curl` will use these stubs to generate the request data instead of random generation. |
+| `--stubs=...` | `(none)` | A comma-separated list of YAML or JSON files containing [stubs](/docs/stubs/). When provided, `fauxrpc curl` will use these stubs to generate the request data instead of random generation. |
 | `-a, --addr` | `http://127.0.0.1:6660` | The full address of the server to send the request to. |
 | **Protocol & Encoding** |
 | `-p, --protocol` | `grpc` | The protocol to use for the request. Valid options are `grpc`, `grpc-web`, and `connect`. |

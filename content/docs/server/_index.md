@@ -2,14 +2,14 @@
 slug: "_index"
 title: "Server"
 weight: 40
-description: "Learn how to use the FauxRPC server for testing and development."
+description: "Run FauxRPC as a mock server or intercepting proxy for OpenAPI, gRPC, gRPC-Web, Connect, and REST with live schema management and traffic recording."
 icon: "dns"
 ---
 
 FauxRPC quickly spins up fake Protobuf and OpenAPI services. This is useful when the real backend is not ready or when a test needs an isolated, controllable implementation.
 
 ## Inputs
-FauxRPC accepts OpenAPI YAML/JSON, Protobuf descriptor sets, live gRPC reflection endpoints, and Buf Schema Registry images through the same `--schema` option. See [Inputs](/docs/server/inputs/) for all supported sources.
+FauxRPC accepts OpenAPI YAML/JSON, Protobuf descriptor sets, live gRPC reflection endpoints, and Buf Schema Registry images through the same `--schema` option. See [Inputs](/docs/inputs/) for all supported sources.
 
 ## OpenAPI Support
 

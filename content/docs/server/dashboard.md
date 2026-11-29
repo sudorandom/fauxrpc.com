@@ -1,5 +1,9 @@
 ---
-title: Dashboard
+title: 'Dashboard'
+weight: 42
+slug: dashboard
+description: "Inspect live multi-protocol traffic, browse loaded Protobuf schemas, and edit mock stubs in real time from the FauxRPC web dashboard."
+icon: "dashboard"
 ---
 
 Inspect live multi-protocol traffic, registered stubs, and Protobuf schemas from the FauxRPC web dashboard.
@@ -26,14 +30,14 @@ Incoming calls stream into the Request Log over Server-Sent Events as they arriv
 
 ### Schema Browser
 
-Navigate every registered Protobuf package and file in a split tree-and-source view. Each file entry displays service and message counts alongside syntax-highlighted `.proto` source reconstructed from the active descriptors. See the [Inputs page](../inputs/) for supported schema sources.
+Navigate every registered Protobuf package and file in a split tree-and-source view. Each file entry displays service and message counts alongside syntax-highlighted `.proto` source reconstructed from the active descriptors. See the [Inputs page](/docs/inputs/) for supported schema sources.
 
 {{< img src="/images/dashboard-schema1.png" alt="Schema Browser - Protobuf Service Definition" width="800" />}}
 {{< img src="/images/dashboard-schema2.png" alt="Schema Browser - REST Annotations" width="800" />}}
 
 ### Stubs Manager
 
-View, filter, create, and edit registered mock stubs in real time. The Stubs view displays each stub's mode (`CEL`, `JSON`, `ERROR`, `STREAM`), target service or method, `active_if` CEL rule, priority, and equivalent YAML configuration. Read the [Stubs page](../stubs/) for details on authoring rules.
+View, filter, create, and edit registered mock stubs in real time. The Stubs view displays each stub's mode (`CEL`, `JSON`, `ERROR`, `STREAM`), target service or method, `active_if` CEL rule, priority, and equivalent YAML configuration. Read the [Stubs page](/docs/stubs/) for details on authoring rules.
 
 {{< img src="/images/dashboard-stubs.png" alt="Stubs Inspector and Editor" width="800" />}}
 

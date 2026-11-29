@@ -2,9 +2,7 @@
 title: 'Introduction'
 weight: 10
 slug: intro
-aliases:
-  - "/docs/"
-description: "Generate fake OpenAPI, gRPC, gRPC-Web, Connect, and REST services from your API schemas."
+description: "Generate working mock OpenAPI, gRPC, gRPC-Web, Connect, and REST services directly from API schemas with FauxRPC for faster local development."
 icon: "rocket_launch"
 ---
 

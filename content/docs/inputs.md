@@ -3,7 +3,6 @@ title: 'Inputs'
 weight: 30
 slug: inputs
 aliases:
-- /docs/inputs/
 - /docs/server/inputs/
 description: "Provide OpenAPI documents, Protobuf files, descriptor sets, server reflection endpoints, and Buf Schema Registry modules to FauxRPC."
 icon: "input"

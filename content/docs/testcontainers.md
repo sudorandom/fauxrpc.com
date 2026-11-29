@@ -2,7 +2,7 @@
 title: 'Testcontainers'
 weight: 56
 slug: testcontainers
-description: "Simplify your gRPC testing by using FauxRPC with Testcontainers for lightweight, isolated environments."
+description: "Run isolated FauxRPC mock gRPC servers inside Docker with Testcontainers for Go, registering Protobuf descriptors and stubs in automated tests."
 icon: "deployed_code"
 ---
 
@@ -10,7 +10,7 @@ Testing gRPC services can be tricky. You often need a real server running, which
 
 To address challenges with testing while using gRPC services, we can leverage the power of [Testcontainers](https://testcontainers.com/), a library that lets you run throwaway, lightweight instances of common databases, web browsers, or any other application that can run in a Docker container. This allows you to easily integrate these dependencies into your automated tests, providing a consistent and reliable testing environment. By using Testcontainers, you can ensure that your tests are always running against a known and controlled version of your dependencies, avoiding inconsistencies and unexpected behavior while also simplifying test setup/teardown.
 
-While Testcontainers provides the infrastructure, [FauxRPC](https://fauxrpc.com) takes care of the mocking itself. FauxRPC is a tool that generates fake gRPC, gRPC-Web, Connect, and REST servers from your Protobuf definitions. By combining it with Testcontainers, you gain a lightweight, isolated environment for testing your gRPC clients without relying on a real server implementation. I've made a package to make this simpler using Go but the same could be done for other languages that Testcontainers supports.
+While Testcontainers provides the infrastructure, [FauxRPC](https://fauxrpc.com/) takes care of the mocking itself. FauxRPC is a tool that generates fake gRPC, gRPC-Web, Connect, and REST servers from your Protobuf definitions. By combining it with Testcontainers, you gain a lightweight, isolated environment for testing your gRPC clients without relying on a real server implementation. I've made a package to make this simpler using Go but the same could be done for other languages that Testcontainers supports.
 
 ## Show by Example
 

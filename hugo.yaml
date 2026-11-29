@@ -3,6 +3,7 @@ locale: en-us
 enableRobotsTXT: true
 enableGitInfo: true
 enableEmoji: true
+disableKinds: ["taxonomy", "term"]
 outputs:
   home: [HTML]
   page: [HTML]
@@ -20,6 +21,7 @@ module:
     - source: examples
       target: assets/examples
 params:
+  title: "FauxRPC"
   google_fonts: [["Inter", "300, 400, 600, 700"], ["Fira Code", "500, 700"]]
 
   sans_serif_font: "Inter"

@@ -1,5 +1,6 @@
 ---
-title: FauxRPC - create working mock APIs in minutes
+title: "FauxRPC - Create Working Mock APIs in Minutes"
+description: "FauxRPC turns Protobuf files, descriptor sets, and OpenAPI specs into working mock servers and proxies for gRPC, gRPC-Web, Connect, and REST."
 layout: home
 ---
 {{< fauxrpc_logo >}}

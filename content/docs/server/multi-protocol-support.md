@@ -4,7 +4,7 @@ weight: 60
 slug: multi-protocol-support
 aliases:
 - /docs/multi-protocol-support/
-description: "Explore FauxRPC's support for multiple protocols, including gRPC, gRPC-Web, Connect, and REST."
+description: "Serve gRPC, gRPC-Web, Connect, and transcoded REST HTTP/JSON endpoints simultaneously from one FauxRPC server using ConnectRPC and google.api.http."
 icon: "hub"
 ---
 

@@ -2,7 +2,7 @@
 title: 'Go Library'
 weight: 60
 slug: library
-description: "Learn how to use FauxRPC as a Go library to generate fake data for your protobuf messages."
+description: "Use FauxRPC as a Go library to populate concrete Protobuf structs or dynamicpb messages with realistic fake data in unit and integration tests."
 icon: "book"
 ---
 
