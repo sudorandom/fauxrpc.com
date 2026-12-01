@@ -29,7 +29,74 @@
     <!-- favicon -->
     {{ block "favicon" . }}{{ partialCached (printf "%s/%s" ($.Scratch.Get "pathName") "head/favicon.html") . }}{{ end }}
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head/opengraph") . }}
+    {{- if and .IsPage .PublishDate.IsZero (not .Lastmod.IsZero) }}
+    <meta property="article:published_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}" />
+    {{- end }}
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head/twitter_cards") . }}
+    {{- $docDesc := .Description | default ($.Param "description") | default (.Summary | plainify) | default "FauxRPC documentation for mocking and proxying gRPC, gRPC-Web, Connect, and REST APIs from Protobuf and OpenAPI." }}
+    {{- $pubDate := .Lastmod }}
+    {{- if not .PublishDate.IsZero }}
+        {{- $pubDate = .PublishDate }}
+    {{- else if not .Date.IsZero }}
+        {{- $pubDate = .Date }}
+    {{- end }}
+    {{- $modDate := .Lastmod }}
+    {{- if $modDate.IsZero }}
+        {{- $modDate = $pubDate }}
+    {{- end }}
+    {{- $orgPublisher := dict
+        "@type" "Organization"
+        "@id" (printf "%s#organization" .Site.BaseURL)
+        "name" .Site.Title
+        "url" .Site.BaseURL
+        "logo" (dict
+            "@type" "ImageObject"
+            "@id" (printf "%s#logo" .Site.BaseURL)
+            "url" ("logo-square.jpg" | absURL)
+            "contentUrl" ("logo-square.jpg" | absURL)
+            "width" 1248
+            "height" 1248
+        )
+        "sameAs" (slice (printf "https://github.com/%s" .Site.Params.social.github))
+    }}
+    {{- if .IsPage }}
+    {{- $articleSchema := dict
+        "@context" "https://schema.org"
+        "@type" "Article"
+        "@id" (printf "%s#article" .Permalink)
+        "headline" .Title
+        "name" .Title
+        "description" $docDesc
+        "url" .Permalink
+        "mainEntityOfPage" (dict
+            "@type" "WebPage"
+            "@id" .Permalink
+        )
+        "image" (slice ("logo.jpg" | absURL))
+        "datePublished" ($pubDate.Format "2006-01-02T15:04:05Z07:00")
+        "dateModified" ($modDate.Format "2006-01-02T15:04:05Z07:00")
+        "inLanguage" "en-US"
+        "author" (dict
+            "@type" "Person"
+            "name" "Kevin McDonald"
+            "url" "https://kmcd.dev/"
+        )
+        "publisher" $orgPublisher
+    }}
+    <script type="application/ld+json">{{ $articleSchema | jsonify | safeJS }}</script>
+    {{- else }}
+    {{- $collectionSchema := dict
+        "@context" "https://schema.org"
+        "@type" "CollectionPage"
+        "@id" (printf "%s#webpage" .Permalink)
+        "name" .Title
+        "description" $docDesc
+        "url" .Permalink
+        "inLanguage" "en-US"
+        "publisher" $orgPublisher
+    }}
+    <script type="application/ld+json">{{ $collectionSchema | jsonify | safeJS }}</script>
+    {{- end }}
     <!-- RSS feed autodiscovery -->
     {{- with .OutputFormats.Get "rss" }}
         <link rel="alternate" type="{{ .MediaType.Type }}" title="RSS feed for {{ $.Title }}" href="{{ .Permalink }}" />

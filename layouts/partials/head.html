@@ -10,12 +10,13 @@
     {{- $desc := .Description | default "FauxRPC turns Protobuf files, descriptor sets, and OpenAPI specs into working mock servers and proxies for gRPC, gRPC-Web, Connect, and REST." }}
     {{- $ogImage := "logo.jpg" | absURL }}
     <title>{{- $title }}</title>
-    {{- if not hugo.IsProduction }}
-    <meta name="robots" content="noindex">
+    {{- if or (not hugo.IsProduction) (eq .Kind "404") }}
+    <meta name="robots" content="noindex" />
     {{- end }}
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="{{ $desc }}" />
     <meta name="keywords" content="FauxRPC, OpenAPI, gRPC, gRPC-Web, Connect, ConnectRPC, REST, Protobuf" />
+    <meta name="author" content="Kevin McDonald" />
     {{- if ne .Kind "404" }}
     <link rel="canonical" href="{{ .Permalink }}" />
     {{- end }}
@@ -34,22 +35,54 @@
     <meta name="twitter:description" content="{{ $desc }}" />
     <meta name="twitter:image" content="{{ $ogImage }}" />
     {{- if .IsHome }}
-    <!-- Organization Schema -->
+    <!-- Organization, WebSite, and SoftwareApplication Schema -->
+    {{- $logoObj := dict
+        "@type" "ImageObject"
+        "@id" (printf "%s#logo" .Site.BaseURL)
+        "url" ("logo-square.jpg" | absURL)
+        "contentUrl" ("logo-square.jpg" | absURL)
+        "width" 1248
+        "height" 1248
+        "caption" .Site.Title
+    }}
     {{- $org := dict
         "@context" "https://schema.org"
         "@type" "Organization"
+        "@id" (printf "%s#organization" .Site.BaseURL)
         "name" .Site.Title
+        "alternateName" "FauxRPC Mock Server"
         "url" .Site.BaseURL
-        "logo" (dict
-            "@type" "ImageObject"
-            "url" ("logo-square.jpg" | absURL)
-            "width" 1248
-            "height" 1248
-        )
+        "logo" $logoObj
+        "image" $ogImage
         "description" $desc
-        "sameAs" (slice (printf "https://github.com/%s" .Site.Params.social.github))
+        "founder" (dict
+            "@type" "Person"
+            "name" "Kevin McDonald"
+            "url" "https://kmcd.dev/"
+        )
+        "contactPoint" (dict
+            "@type" "ContactPoint"
+            "contactType" "technical support"
+            "url" (printf "https://github.com/%s/issues" .Site.Params.social.github)
+        )
+        "sameAs" (slice
+            (printf "https://github.com/%s" .Site.Params.social.github)
+            "https://github.com/sudorandom/fauxrpc.com"
+            "https://kmcd.dev/"
+        )
+    }}
+    {{- $website := dict
+        "@context" "https://schema.org"
+        "@type" "WebSite"
+        "@id" (printf "%s#website" .Site.BaseURL)
+        "url" .Site.BaseURL
+        "name" .Site.Title
+        "description" $desc
+        "publisher" (dict "@id" (printf "%s#organization" .Site.BaseURL))
+        "inLanguage" "en-US"
     }}
     <script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
+    <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
     {{- end }}
     <!-- favicon -->
     {{ block "head/favicon" . }}{{ partialCached "head/favicon.html" . }}{{ end }}

@@ -4,6 +4,10 @@ enableRobotsTXT: true
 enableGitInfo: true
 enableEmoji: true
 disableKinds: ["taxonomy", "term"]
+minify:
+  tdewolff:
+    html:
+      keepQuotes: true
 outputs:
   home: [HTML]
   page: [HTML]
